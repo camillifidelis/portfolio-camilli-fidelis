@@ -10,27 +10,27 @@ export function Hero() {
 
       <div className="container-premium grid min-h-[calc(88svh-72px)] items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div className="relative z-10 max-w-xl">
-          <p data-reveal className="eyebrow">Desenvolvimento • Tecnologia • Sistemas</p>
+          <p data-reveal className="eyebrow">Gestão de Projetos • Tecnologia • Sistemas</p>
 
           <h1 id="hero-title" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.1rem]">
             Olá, sou <span className="text-gradient">Camilli Fidelis.</span>
           </h1>
 
           <p data-reveal style={{ "--reveal-delay": "160ms" } as React.CSSProperties} className="mt-6 font-display text-xl font-medium leading-snug text-foreground/90 sm:text-2xl">
-            Desenvolvimento Backend com <span className="text-lavender">Java</span> e{" "}
-            <span className="text-lavender">Spring Boot</span>.
+            Formada em Sistemas de Informação, direcionando minha carreira para{" "}
+            <span className="text-lavender">Gestão de Projetos de Tecnologia</span>.
           </p>
 
           <p data-reveal style={{ "--reveal-delay": "240ms" } as React.CSSProperties} className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-[1.05rem]">
-            Graduanda em Sistemas de Informação pela UFRRJ, com foco em desenvolvimento backend. Tenho interesse em
-            construir aplicações bem estruturadas, desenvolver APIs REST, trabalhar com integração de sistemas e
-            aprofundar meus conhecimentos em arquitetura de software.
+            Graduada pela UFRRJ, uno uma base técnica em desenvolvimento de software ao interesse em planejar,
+            organizar e acompanhar projetos — aproximando o que precisa ser feito de como será executado, para que
+            as entregas gerem resultado.
           </p>
 
           <div data-reveal style={{ "--reveal-delay": "320ms" } as React.CSSProperties} className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild variant="hero" size="xl">
-              <a href="#projetos">
-                Explorar projetos
+              <a href="#trajetoria">
+                Conheça minha trajetória
                 <ArrowDownRight />
               </a>
             </Button>
@@ -96,7 +96,7 @@ function HeroVisual({ src, horizon }: { src: string; horizon: string }) {
       <div className="relative animate-float-slow">
         <img
           src={src}
-          alt="Camilli Fidelis em frente a um notebook com seu nome na tela"
+          alt="Camilli Fidelis, formada em Sistemas de Informação, em frente a um notebook"
           width={864}
           height={1080}
           fetchPriority="high"
@@ -107,18 +107,19 @@ function HeroVisual({ src, horizon }: { src: string; horizon: string }) {
 
       {/* floating interface details */}
       <div className="surface-card absolute left-0 top-[18%] hidden rounded-2xl px-4 py-3 sm:block">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">stack.focus</p>
-        <p className="mt-1 font-mono text-sm text-foreground">
-          <span className="text-lavender">Java</span> · Spring Boot
-        </p>
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">projeto.etapas</p>
+        <ol className="mt-2 flex items-center gap-1.5 font-mono text-[0.7rem]" aria-hidden="true">
+          <li className="text-lavender">Planejar</li><li className="text-muted-foreground">→</li>
+          <li className="text-foreground">Executar</li><li className="text-muted-foreground">→</li>
+          <li className="text-foreground">Entregar</li>
+        </ol>
       </div>
 
       <div className="surface-card absolute bottom-[16%] right-0 hidden rounded-2xl px-4 py-3 sm:block">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">GET /api/projects</p>
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">foco.atual</p>
         <p className="mt-1 flex items-center gap-2 font-mono text-sm">
           <span className="size-2 rounded-full bg-success animate-pulse-dot" />
-          <span className="text-success">200</span>
-          <span className="text-muted-foreground">OK</span>
+          <span className="text-foreground">Gestão de Projetos</span>
         </p>
       </div>
     </div>

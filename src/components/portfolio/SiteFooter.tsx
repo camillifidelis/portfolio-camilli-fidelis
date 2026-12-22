@@ -13,7 +13,7 @@ export function SiteFooter() {
               <Logo className="h-7" />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Desenvolvimento backend com Java e Spring Boot.
+              Sistemas de Informação · Gestão de Projetos e Tecnologia.
             </p>
           </div>
 
@@ -32,9 +32,8 @@ export function SiteFooter() {
           <SocialLinks withEmail />
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
           <p>© {year} Camilli Fidelis. Todos os direitos reservados.</p>
-          <p>Desenvolvido com dedicação por Camilli Fidelis.</p>
         </div>
       </div>
     </footer>

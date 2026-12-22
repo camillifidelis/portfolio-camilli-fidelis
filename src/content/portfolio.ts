@@ -1,95 +1,213 @@
 // Single source of truth for portfolio content. Every entry comes from the
-// current site, the CV or the public GitHub READMEs — never invent data here.
+// current site, the CV, the public GitHub READMEs or the owner's briefings —
+// never invent roles, results, certifications or tool proficiency here.
 
 export const PROFILE = {
   name: "Camilli Fidelis",
   email: "cfidelisg@gmail.com",
   github: "https://github.com/camillifidelis",
-  linkedin: "https://www.linkedin.com/in/camilli-fidelis-40287b228/",
+  linkedin: "https://www.linkedin.com/in/camilli-fidelis",
   formEndpoint: "https://formspree.io/f/xrepzovp",
 } as const;
 
 export const NAV_ITEMS = [
   { id: "sobre", label: "Sobre mim" },
+  { id: "trajetoria", label: "Trajetória" },
+  { id: "competencias", label: "Competências" },
   { id: "projetos", label: "Projetos" },
-  { id: "skills", label: "Skills" },
   { id: "contato", label: "Contato" },
 ] as const;
 
-export type JourneyIcon =
-  | "graduation"
-  | "briefcase"
-  | "users"
-  | "kanban"
-  | "globe"
-  | "server"
-  | "monitor";
+export type TrajectoryIcon = "graduation" | "certificate" | "briefcase" | "kanban" | "monitor" | "robot";
 
-export interface JourneyItem {
-  category: string;
+export interface TrajectoryItem {
   period: string;
   title: string;
+  org: string;
   description: string;
-  icon: JourneyIcon;
-  highlight?: boolean;
+  icon: TrajectoryIcon;
+  /** Competências transferíveis com evidência no material existente. */
+  skills?: string[];
+  link?: { href: string; label: string };
 }
 
-export const JOURNEY: JourneyItem[] = [
+export interface TrajectoryGroup {
+  id: string;
+  label: string;
+  items: TrajectoryItem[];
+}
+
+// To add a new course, push an item to the "complementar" group — the layout adapts.
+export const TRAJECTORY: TrajectoryGroup[] = [
   {
-    category: "Formação",
-    period: "2022 — Atual",
-    title: "UFRRJ",
-    description:
-      "Graduação em Sistemas de Informação com foco em programação, banco de dados e engenharia de software.",
-    icon: "graduation",
+    id: "academica",
+    label: "Formação acadêmica",
+    items: [
+      {
+        period: "Graduação concluída",
+        title: "Sistemas de Informação",
+        org: "UFRRJ — Universidade Federal Rural do Rio de Janeiro",
+        description:
+          "Base multidisciplinar em programação, banco de dados, engenharia de software e análise de sistemas, que une visão técnica e compreensão de processos.",
+        icon: "graduation",
+      },
+    ],
   },
   {
-    category: "Empresa Júnior",
-    period: "2022 — 2023",
-    title: "Signal Jr.",
-    description:
-      "Projetos reais para clientes, levantamento de requisitos, documentação e alinhamento de entregas.",
-    icon: "briefcase",
+    id: "complementar",
+    label: "Formação complementar",
+    items: [
+      {
+        period: "Concluído",
+        title: "Gerenciamento de Projetos na Prática",
+        org: "EV.G — Escola Virtual de Governo",
+        description:
+          "Capacitação em fundamentos e práticas de gerenciamento de projetos, alinhada ao meu direcionamento profissional.",
+        icon: "certificate",
+        link: { href: "https://www.escolavirtual.gov.br/documentos/validacao", label: "Validar certificado na EV.G" },
+      },
+    ],
   },
   {
-    category: "Acadêmico",
-    period: "2023",
-    title: "Monitoria",
-    description:
-      "Apoio na disciplina Linguagem de Programação I e reforço de fundamentos técnicos.",
-    icon: "users",
+    id: "experiencia",
+    label: "Experiência e projetos acadêmicos",
+    items: [
+      {
+        period: "Atual",
+        title: "Instrutora de Programação e Robótica",
+        org: "SuperGeeks",
+        description: "Condução de aulas de programação e robótica, explicando conceitos técnicos de forma clara.",
+        icon: "robot",
+        skills: ["Comunicação", "Organização de atividades"],
+      },
+      {
+        period: "2026 — Atual",
+        title: "Monitora de T.I.",
+        org: "Treina Mais",
+        description:
+          "Suporte aos alunos em informática e programação, configuração de softwares e resolução de problemas técnicos.",
+        icon: "monitor",
+        skills: ["Resolução de problemas", "Atendimento a demandas"],
+      },
+      {
+        period: "2024",
+        title: "Gestão de projeto acadêmico",
+        org: "Sistema de reservas hoteleiras — UFRRJ",
+        description:
+          "Liderança da equipe em um projeto acadêmico, com organização de cronograma e modelagem UML do sistema.",
+        icon: "kanban",
+        skills: ["Cronograma", "Modelagem UML", "Coordenação de equipe"],
+      },
+      {
+        period: "2022 — 2023",
+        title: "Assessora de Projetos na Empresa Júnior",
+        org: "Signal Jr.",
+        description:
+          "Participação em projetos para clientes reais, com levantamento de requisitos, documentação e alinhamento de entregas.",
+        icon: "briefcase",
+        skills: ["Requisitos", "Documentação", "Alinhamento com clientes"],
+      },
+    ],
+  },
+];
+
+export type CompetencyLevel = "conhecimento" | "utilizada" | "aprendizado";
+
+export interface CompetencyGroup {
+  code: string;
+  label: string;
+  description: string;
+  items: { name: string; level: CompetencyLevel }[];
+}
+
+export const COMPETENCY_LEVELS: Record<CompetencyLevel, string> = {
+  conhecimento: "Conhecimento",
+  utilizada: "Ferramenta utilizada",
+  aprendizado: "Em aprendizado",
+};
+
+const k = (name: string) => ({ name, level: "conhecimento" as const });
+
+export const COMPETENCIES: CompetencyGroup[] = [
+  {
+    code: "01",
+    label: "Gestão e organização de projetos",
+    description: "Temas estudados e praticados na formação e na capacitação em gerenciamento de projetos.",
+    items: [
+      k("Fundamentos de Gerenciamento de Projetos"),
+      k("Planejamento de projetos"),
+      k("Organização de atividades e entregas"),
+      k("Definição e acompanhamento de objetivos"),
+      k("Gestão de escopo"),
+      k("Cronogramas"),
+      k("Acompanhamento de tarefas"),
+      k("Comunicação com stakeholders"),
+      k("Identificação de riscos"),
+      k("Monitoramento de resultados"),
+    ],
   },
   {
-    category: "Gestão",
-    period: "2024",
-    title: "Gestão de Projeto",
-    description:
-      "Liderança de equipe em sistema acadêmico de reservas hoteleiras, cronograma e modelagem UML.",
-    icon: "kanban",
+    code: "02",
+    label: "Metodologias e abordagens",
+    description: "Abordagens que conheço e que orientam meu modo de organizar o trabalho.",
+    items: [
+      k("Metodologias ágeis"),
+      k("Scrum"),
+      k("Kanban"),
+      k("Gestão tradicional (preditiva)"),
+      k("Abordagens híbridas"),
+    ],
   },
   {
-    category: "Evento acadêmico",
-    period: "2024",
-    title: "BSDDay",
+    code: "03",
+    label: "Ferramentas de gestão",
+    description: "Separadas entre as que já utilizei e as que estou aprendendo.",
+    items: [
+      { name: "Excel", level: "utilizada" },
+      { name: "Power BI", level: "utilizada" },
+      { name: "Git & GitHub", level: "utilizada" },
+      { name: "Miro", level: "utilizada" },
+      { name: "Trello", level: "utilizada" },
+      { name: "Jira", level: "utilizada" },
+      { name: "Notion", level: "utilizada" },
+      { name: "Google Sheets", level: "utilizada" },
+      { name: "Microsoft Planner", level: "aprendizado" },
+      { name: "Microsoft Project", level: "aprendizado" },
+      { name: "Azure DevOps", level: "aprendizado" },
+    ],
+  },
+];
+
+export interface Contribution {
+  title: string;
+  description: string;
+  icon: "plan" | "track" | "people" | "tech";
+}
+
+export const CONTRIBUTIONS: Contribution[] = [
+  {
+    title: "Planejamento e organização",
     description:
-      "Desenvolvimento do site institucional do evento do Departamento de Computação com HTML, CSS e Git.",
-    icon: "globe",
+      "Interesse em estruturar atividades, organizar demandas e contribuir para que os objetivos do projeto sejam acompanhados com clareza.",
+    icon: "plan",
   },
   {
-    category: "Experiência",
-    period: "2026 — Atual",
-    title: "Treina Mais",
+    title: "Acompanhamento de projetos",
     description:
-      "Monitora de T.I.: suporte aos alunos em informática e programação, configuração de softwares e resolução de problemas técnicos.",
-    icon: "monitor",
+      "Interesse em acompanhar atividades, prazos, entregas e indicadores, apoiando uma execução organizada.",
+    icon: "track",
   },
   {
-    category: "Foco atual",
-    period: "Atual",
-    title: "Backend Java",
-    description: "Estudo e desenvolvimento com Java, Spring Boot, APIs REST e SQL.",
-    icon: "server",
-    highlight: true,
+    title: "Comunicação e colaboração",
+    description:
+      "Valorizo o alinhamento entre pessoas, áreas e objetivos — algo que pratico ao explicar tecnologia em sala de aula e ao atender demandas de alunos.",
+    icon: "people",
+  },
+  {
+    title: "Visão tecnológica",
+    description:
+      "A formação em Sistemas de Informação me dá base para compreender processos, sistemas, desenvolvimento de software e os desafios de projetos de tecnologia.",
+    icon: "tech",
   },
 ];
 
@@ -119,7 +237,7 @@ export const PROJECTS: Project[] = [
     category: "API REST · Segurança",
     description:
       "API REST para gerenciamento de tarefas desenvolvida com Java 21 e Spring Boot. O projeto inclui autenticação via Basic Auth, criptografia de senhas com BCrypt, containerização com Docker e deploy em ambiente cloud. Permite operações completas de CRUD com foco em segurança e organização.",
-    highlights: ["Autenticação", "Persistência de dados", "CRUD", "Deploy em cloud"],
+    highlights: ["Regras de negócio e validações", "Controle de acesso por usuário", "Entrega em produção"],
     tech: ["Java 21", "Spring Boot", "Docker", "BCrypt", "Basic Auth", "Render"],
     github: "https://github.com/camillifidelis/todolist-java",
     demo: "https://todolist-java-fnic.onrender.com",
@@ -149,7 +267,7 @@ export const PROJECTS: Project[] = [
     category: "API REST · ORM",
     description:
       "API REST desenvolvida com Spring Boot e JPA, focada no gerenciamento de pedidos, usuários, produtos e categorias. Implementa operações de CRUD, relacionamento entre entidades e persistência com banco de dados relacional.",
-    highlights: ["Recursos organizados", "Relacionamentos", "CRUD"],
+    highlights: ["Modelagem do domínio", "Organização em camadas", "Testes de requisições"],
     tech: ["Spring Boot", "JPA", "Hibernate", "H2"],
     github: "https://github.com/camillifidelis/workshop-springboot4-jpa",
     detail: {
@@ -179,7 +297,7 @@ export const PROJECTS: Project[] = [
     category: "API REST · NoSQL",
     description:
       "API REST desenvolvida com Spring Boot e MongoDB para gerenciamento de autores, posts e comentários. Inclui operações de CRUD e testes de requisições utilizando Postman.",
-    highlights: ["Relacionamento entre entidades", "Organização da API", "CRUD"],
+    highlights: ["Modelagem de entidades", "Organização da API", "Testes de requisições"],
     tech: ["Spring Boot", "MongoDB", "Postman"],
     github: "https://github.com/camillifidelis/cami-projeto-mongo",
     detail: {

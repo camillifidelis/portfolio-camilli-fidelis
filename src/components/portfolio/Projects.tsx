@@ -14,19 +14,18 @@ export function Projects() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border-strong to-transparent" />
       <div className="container-premium">
         <SectionHeading
-          index="02"
+          index="04"
           label="Projetos"
-          title="Projetos selecionados."
-          subtitle="Aplicações, soluções e experiências práticas em desenvolvimento de software."
+          title="Projetos e experiências em tecnologia."
+          subtitle="Minha trajetória técnica e minha compreensão do desenvolvimento de soluções digitais."
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-6">
-          {PROJECTS.map((project, i) => (
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {PROJECTS.map((project) => (
             <ProjectCard
               key={project.slug}
               project={project}
-              featured={i === 0}
-              className={i === 0 ? "lg:col-span-6" : "lg:col-span-3"}
+              featured={false}
               onOpen={() => setSelected(project)}
             />
           ))}
@@ -50,7 +49,7 @@ function ProjectCard({ project, featured, className, onOpen }: CardProps) {
     <article
       data-reveal
       className={cn(
-        "group surface-card glow-hover relative flex flex-col overflow-hidden rounded-[1.75rem] p-7 md:p-9",
+        "group surface-card glow-hover relative flex flex-col overflow-hidden rounded-[1.75rem] p-7",
         className,
       )}
     >
@@ -59,16 +58,16 @@ function ProjectCard({ project, featured, className, onOpen }: CardProps) {
       <div className={cn("relative flex flex-1 flex-col", featured && "lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:gap-12")}>
         <div className="flex flex-col">
           <div className="flex items-center justify-between gap-4">
-            <span className="font-display text-5xl font-semibold leading-none text-gradient md:text-6xl">{project.number}</span>
+            <span className="font-display text-4xl font-semibold leading-none text-gradient">{project.number}</span>
             <span className="rounded-full border border-border px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">
               {project.category}
             </span>
           </div>
 
-          <h3 className="mt-8 text-2xl font-semibold leading-tight md:text-[1.7rem]">{project.title}</h3>
+          <h3 className="mt-6 text-xl font-semibold leading-tight">{project.title}</h3>
           <p className="mt-4 text-[0.97rem] leading-relaxed text-muted-foreground">{project.description}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Destaques">
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Aspectos de projeto">
             {project.highlights.map((h) => (
               <li key={h} className="text-sm text-foreground/80 before:mr-2 before:text-primary-soft before:content-['/']">
                 {h}

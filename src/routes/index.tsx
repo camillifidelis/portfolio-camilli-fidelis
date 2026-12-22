@@ -3,15 +3,17 @@ import { SiteHeader } from "@/components/portfolio/SiteHeader";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Projects } from "@/components/portfolio/Projects";
-import { Stack } from "@/components/portfolio/Stack";
+import { Trajectory } from "@/components/portfolio/Trajectory";
+import { Competencies } from "@/components/portfolio/Competencies";
+import { Contribution } from "@/components/portfolio/Contribution";
 import { Contact } from "@/components/portfolio/Contact";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { VLibras } from "@/components/portfolio/VLibras";
 import { useReveal } from "@/hooks/use-reveal";
 
-const TITLE = "Camilli Fidelis — Desenvolvedora Backend Java & Spring Boot";
+const TITLE = "Camilli Fidelis | Gestão de Projetos e Tecnologia";
 const DESCRIPTION =
-  "Portfólio de Camilli Fidelis, graduanda em Sistemas de Informação pela UFRRJ com foco em desenvolvimento backend: APIs REST com Java, Spring Boot e bancos de dados.";
+  "Camilli Fidelis, formada em Sistemas de Informação pela UFRRJ, com direcionamento profissional para Gestão de Projetos e Tecnologia: planejamento, metodologias ágeis, Scrum e Kanban.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +27,21 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Camilli Fidelis",
+          url: "https://camillifidelis.netlify.app/",
+          jobTitle: "Gestão de Projetos e Tecnologia",
+          alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Federal Rural do Rio de Janeiro" },
+          knowsAbout: ["Gestão de Projetos", "Projetos de TI", "Metodologias Ágeis", "Scrum", "Kanban", "Sistemas de Informação"],
+          sameAs: ["https://www.linkedin.com/in/camilli-fidelis", "https://github.com/camillifidelis"],
+        }),
+      },
     ],
   }),
   component: Index,
@@ -44,8 +61,10 @@ function Index() {
       <main id="conteudo">
         <Hero />
         <About />
+        <Trajectory />
+        <Competencies />
+        <Contribution />
         <Projects />
-        <Stack />
         <Contact />
       </main>
       <SiteFooter />

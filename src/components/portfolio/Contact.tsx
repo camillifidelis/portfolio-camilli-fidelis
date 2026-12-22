@@ -71,10 +71,10 @@ export function Contact() {
       <div className="container-premium grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <SectionHeading
-            index="04"
+            index="05"
             label="Contato"
-            title="Entre em contato."
-            subtitle="Interessado em trabalhar juntos? Envie uma mensagem!"
+            title="Vamos conversar?"
+            subtitle="Estou aberta a oportunidades profissionais nas áreas de Gestão de Projetos, Projetos de TI e Tecnologia. Será um prazer conversar sobre possibilidades de colaboração e crescimento profissional."
           />
           <div data-reveal className="mt-10 space-y-6">
             <a
