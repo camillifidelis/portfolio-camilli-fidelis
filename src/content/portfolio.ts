@@ -2,6 +2,8 @@
 // current site, the CV, the public GitHub READMEs or the owner's briefings —
 // never invent roles, results, certifications or tool proficiency here.
 
+import { MEDIA } from "./media";
+
 export const PROFILE = {
   name: "Camilli Fidelis",
   email: "cfidelisg@gmail.com",
@@ -29,6 +31,7 @@ export interface TrajectoryItem {
   /** Competências transferíveis com evidência no material existente. */
   skills?: string[];
   link?: { href: string; label: string };
+  certificate?: { href: string; filename: string };
 }
 
 export interface TrajectoryGroup {
@@ -58,13 +61,39 @@ export const TRAJECTORY: TrajectoryGroup[] = [
     label: "Formação complementar",
     items: [
       {
-        period: "Concluído",
+        period: "Dez 2026 · 40h",
         title: "Gerenciamento de Projetos na Prática",
-        org: "EV.G — Escola Virtual de Governo",
+        org: "Enap — Escola Nacional de Administração Pública",
         description:
           "Capacitação em fundamentos e práticas de gerenciamento de projetos, alinhada ao meu direcionamento profissional.",
         icon: "certificate",
         link: { href: "https://www.escolavirtual.gov.br/documentos/validacao", label: "Validar certificado na EV.G" },
+        certificate: {
+          href: MEDIA.certificates.projectManagement,
+          filename: "Certificado-Gerenciamento-de-Projetos-Camilli-Fidelis.pdf",
+        },
+      },
+      {
+        period: "22 dez 2026",
+        title: "Scrum Fundamentals Certified",
+        org: "SCRUMstudy",
+        description: "Certificação em fundamentos do Scrum, com a designação SFC™.",
+        icon: "certificate",
+        certificate: {
+          href: MEDIA.certificates.scrum,
+          filename: "Certificado-Scrum-Fundamentals-Camilli-Fidelis.pdf",
+        },
+      },
+      {
+        period: "22 dez 2026",
+        title: "Business Analysis Fundamentals Certified",
+        org: "BALearning",
+        description: "Certificação em fundamentos de análise de negócios, com a designação BAFC.",
+        icon: "certificate",
+        certificate: {
+          href: MEDIA.certificates.businessAnalysis,
+          filename: "Certificado-Business-Analysis-Camilli-Fidelis.pdf",
+        },
       },
     ],
   },

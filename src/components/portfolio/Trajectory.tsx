@@ -1,5 +1,6 @@
-import { Award, Bot, Briefcase, GraduationCap, KanbanSquare, Monitor, type LucideIcon } from "lucide-react";
+import { Award, Bot, Briefcase, Download, ExternalLink, GraduationCap, KanbanSquare, Monitor, type LucideIcon } from "lucide-react";
 import { TRAJECTORY, type TrajectoryIcon } from "@/content/portfolio";
+import { Button } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
 
 const ICONS: Record<TrajectoryIcon, LucideIcon> = {
@@ -20,7 +21,7 @@ export function Trajectory() {
           index="02"
           label="Trajetória"
           title="Formação e trajetória."
-          subtitle="Graduação, capacitação em gestão e experiências que desenvolveram competências transferíveis."
+          subtitle="Graduação, certificações e experiências que desenvolveram competências transferíveis."
         />
         <div className="mt-14 space-y-12">
           {TRAJECTORY.map((group, gi) => (
@@ -30,13 +31,14 @@ export function Trajectory() {
                 <span className="font-display text-base font-medium">{group.label}</span>
               </p>
               <ol className="relative grid gap-4 border-l border-border pl-6 sm:grid-cols-2 sm:border-l-0 sm:pl-0">
-                {group.items.map((item) => {
+                {group.items.map((item, index) => {
                   const Icon = ICONS[item.icon];
+                  const spansBothColumns = group.items.length % 2 === 1 && index === group.items.length - 1;
                   return (
                     <li
                       key={item.title}
                       data-reveal
-                      className={`group surface-card glow-hover relative flex flex-col rounded-3xl p-6 ${group.items.length === 1 ? "sm:col-span-2" : ""}`}
+                      className={`group surface-card glow-hover relative flex flex-col rounded-3xl p-6 ${spansBothColumns ? "sm:col-span-2" : ""}`}
                     >
                       <div className="flex items-start justify-between gap-4">
                         <span className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-accent text-accent-foreground">
@@ -57,9 +59,34 @@ export function Trajectory() {
                         </ul>
                       )}
                       {item.link && (
-                        <a href={item.link.href} target="_blank" rel="noreferrer" className="mt-5 text-sm text-foreground underline underline-offset-4 hover:text-lavender">
+                        <a href={item.link.href} target="_blank" rel="noreferrer" className="mt-5 self-start text-sm text-foreground underline underline-offset-4 hover:text-lavender">
                           {item.link.label}
                         </a>
+                      )}
+                      {item.certificate && (
+                        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                          <Button asChild variant="glass" size="sm">
+                            <a
+                              href={item.certificate.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Visualizar certificado: ${item.title}`}
+                            >
+                              <ExternalLink />
+                              Visualizar
+                            </a>
+                          </Button>
+                          <Button asChild variant="outline" size="sm">
+                            <a
+                              href={item.certificate.href}
+                              download={item.certificate.filename}
+                              aria-label={`Baixar certificado: ${item.title}`}
+                            >
+                              <Download />
+                              Baixar
+                            </a>
+                          </Button>
+                        </div>
                       )}
                     </li>
                   );
